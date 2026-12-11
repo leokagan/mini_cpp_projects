@@ -31,8 +31,8 @@ int main () {
         cin>>secim;
 
         if (cin.fail()) {
-            cin.clear(); // Hata bayrağını temizle
-            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Tampondaki hatalı girişi sil
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             secim = 0; // Geçersiz işlem olarak default'a düşmesini sağla
         }
 
