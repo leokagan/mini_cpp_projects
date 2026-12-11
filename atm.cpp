@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 using namespace std;
 int main () {
 
@@ -21,13 +22,20 @@ int main () {
       cout<<"---------------------------------------"<<endl;
   }
 
-    while(secim !=4 ) {
+    while(secim != 4 ) {
         cout<<"---------------------------------------"<<endl;
         cout<<"1. BAKİYE ÖĞREN"<<endl;
         cout<<"2. PARA YÜKLE   "<<endl;
         cout<<"3. PARA ÇEKME   "<<endl;
         cout<<"4. ÇIKIŞ YAP    "<<endl;
         cin>>secim;
+
+        if (cin.fail()) {
+            cin.clear(); // Hata bayrağını temizle
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Tampondaki hatalı girişi sil
+            secim = 0; // Geçersiz işlem olarak default'a düşmesini sağla
+        }
+
         cout<<"---------------------------------------"<<endl;
         switch (secim) {
             case 1: cout<<"BAKİYE:"<<bakiye<<endl;
